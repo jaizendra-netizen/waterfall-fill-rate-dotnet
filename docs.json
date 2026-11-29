@@ -1,0 +1,10 @@
+{
+  "name": "OneGTMLab.WaterfallFillRate",
+  "description": ".NET library and dotnet tool: fill rate of a waterfall enrichment from a CSV with one column per provider in waterfall order: what each step adds, what it repeats and the cumulative fill.",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}

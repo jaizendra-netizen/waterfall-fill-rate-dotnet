@@ -1,0 +1,9 @@
+record_id,Tool A,Tool B,Tool C
+r1,a1@example.com,,
+r2,,b2@example.com,
+r3,a3@example.com,b3@example.com,
+r4,,,c4@example.com
+r5,a5@example.com,b5@example.com,c5@example.com
+r6,,,
+r7,a7@example.com,,c7@example.com
+r8,,b8@example.com,

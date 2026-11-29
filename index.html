@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OneGTMLab.WaterfallFillRate | OneGTMLab</title>
+<meta name="description" content=".NET library and dotnet tool: fill rate of a waterfall enrichment from a CSV with one column per provider in waterfall order: what each step adds, what it repeats and the cumulative fill.">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1>OneGTMLab.WaterfallFillRate</h1>
+<p>.NET library and command line tool (waterfall). Give it a CSV where the first column is a record id and every other column is one provider's result for that record, left to right in waterfall order, and it shows how each step of a waterfall enrichment performs. A cell counts as found when it is not empty after trimming. For each provider: found (standalone) and the standalone fill rate; added, the records found here and not found by any earlier provider; repeated, the records found here that an earlier provider had already found; and the cumulative filled count and cumulative fill rate. The footer shows the records, how many were filled by at least one provider, how many are still unfilled and the overall fill rate. A file with fewer than two columns, no data rows, a row with the wrong number of cells, or a missing file stops the run with an error.</p>
+<p>Part of the <a href="https://www.onegtmlab.dev">OneGTMLab</a> free GTM tools. Background on the idea: <a href="https://www.onegtmlab.dev/glossary/waterfall-enrichment">waterfall enrichment</a>.</p>
+<h2>Install</h2>
+<pre class="notranslate"><code class="notranslate">dotnet tool install --global OneGTMLab.WaterfallFillRate
+# or as a library: dotnet add package OneGTMLab.WaterfallFillRate
+</code></pre>
+<h2>Use</h2>
+<p>CSV: first column is the record id, header names of the other columns are the provider labels, in waterfall order. Rates are shown with one decimal. Library: Waterfall.Compute(Waterfall.ParseCsv(text)) returns one ProviderStats per provider plus the footer totals.</p>
+<pre class="notranslate"><code class="notranslate">$ dotnet run --project src/OneGTMLab.WaterfallFillRate -- sample.csv
+provider  found  fill rate  added  repeated  cumulative  cum fill rate
+Tool A        4      50.0%      4         0           4          50.0%
+Tool B        4      50.0%      2         2           6          75.0%
+Tool C        3      37.5%      1         2           7          87.5%
+
+records: 8
+filled by at least one provider: 7
+still unfilled: 1
+fill rate: 87.5%
+</code></pre>
+<h2>Test</h2>
+<pre class="notranslate"><code class="notranslate">dotnet run --project tests
+</code></pre>
+<p>Offline, no network calls, no dependencies beyond the language runtime. MIT licensed.</p>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/waterfall-fill-rate-dotnet">github.com/jaizendra-netizen/waterfall-fill-rate-dotnet</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>
